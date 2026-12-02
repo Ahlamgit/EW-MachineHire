@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { FleetStatCards } from "@/components/dashboard/fleet-stat-cards";
+import { MachinesBySitePanel } from "@/components/dashboard/machines-by-site-panel";
 import { EmptyState } from "@/components/shared/state-panels";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAuthContext } from "@/lib/auth/session";
 import { getRbacCatalogue } from "@/lib/auth/rbac-catalogue";
+import { listMachinesBySite } from "@/features/dashboard/machines-by-site";
 import { getDashboardFleetStats } from "@/features/dashboard/queries";
 import { listMachines } from "@/features/machines/queries";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -17,6 +19,7 @@ export default async function DashboardPage() {
   const catalogue = await getRbacCatalogue();
   const stats = await getDashboardFleetStats();
   const machines = await listMachines();
+  const machinesBySite = await listMachinesBySite();
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6">
@@ -82,6 +85,8 @@ export default async function DashboardPage() {
       </Card>
 
       <FleetStatCards stats={stats} />
+
+      <MachinesBySitePanel data={machinesBySite} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

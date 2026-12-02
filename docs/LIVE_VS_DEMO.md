@@ -13,6 +13,7 @@
 | **Dashboard session strip** | `/` | No | Auth + RBAC catalogue | Live strip when readable; still unverified auth |
 | **Dashboard fleet cards** | `/` | No | Yes — machines / hires / compliance / fixing | **Live data** when `core_workflow` migration applied + permissions |
 | **Dashboard alerts** | `/` | No | Yes — from saved compliance/fixing | **Live data** (or unavailable message) |
+| **Machines by Site** | `/`, `/sites/[id]` | No | Yes — active `hire_agreements` grouped by `site_id` (not `machines.branch_id`) | **Live data** when migration + `hires:read`; else clearly labeled **DEMO** sample + live deps list. Closed hires excluded from counts; shown as history on site page |
 | **Machines list/create/edit** | `/machines`, `/machines/[id]` | Yes | Yes | **Live** (needs `machines:read` / `machines:write`) |
 | **Machine compliance** | `/machines/[id]/compliance`, `/compliance` | Yes (append-only) | Yes | **Live** — Document Date bands Confirmed |
 | **Machine hiring history** | `/machines/[id]/hiring-history`, `/hiring-history` | Via hire flow | Yes | **Live** history |

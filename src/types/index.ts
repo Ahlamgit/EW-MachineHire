@@ -107,3 +107,42 @@ export type DashboardFleetStats = {
   }>;
   message?: string;
 };
+
+/** Work site grouping from active hire_agreements.site_id (not machine.branch_id). */
+export type MachinesBySiteMachine = {
+  hireId: string;
+  machineId: string;
+  code: string;
+  name: string;
+  typeLabel: string;
+  startDate: string | null;
+  plannedEndLabel: string;
+  status: HireStatus;
+};
+
+export type MachinesBySiteGroup = {
+  /** Site UUID, or `unassigned` when active hire has null site_id. */
+  siteKey: string;
+  siteId: string | null;
+  siteName: string;
+  customerName: string | null;
+  machineCount: number;
+  machines: MachinesBySiteMachine[];
+};
+
+export type MachinesBySiteResult = {
+  source: "supabase" | "demo" | "unavailable";
+  sites: MachinesBySiteGroup[];
+  /** Closed hires for a site detail view (history only — excluded from counts). */
+  history: MachinesBySiteMachine[];
+  siteMeta?: {
+    siteKey: string;
+    siteId: string | null;
+    siteName: string;
+    customerName: string | null;
+    address: string | null;
+  };
+  message?: string;
+  /** Live data dependencies when source is not supabase. */
+  liveDataDeps?: string[];
+};

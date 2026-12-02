@@ -67,7 +67,8 @@ Entities below are **Proposed** for evaluation. Do not treat field lists as Conf
 | Entity | Purpose | Key relationships |
 |--------|---------|-------------------|
 | `branches` | Operating branches / yards | — |
-| `sites` | Customer or job sites / locations | Optional FK → branches / customers |
+| `sites` | Customer work sites / locations | FK → customers (`core_workflow`); **not** machine yard (`machines.branch_id`) |
+| — | Internal site assignment without a hire | **Not supported** in schema — no table assigns a machine to a work site outside `hire_agreements.site_id` |
 
 **Open:** Branch-scoped data access rules.
 
